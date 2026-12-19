@@ -5,11 +5,12 @@ import {
   CollectionItem,
   FEATURED_COLLECTION_CARDS
 } from '../../data/catalog.data';
+import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
 
 @Component({
   selector: 'app-collections',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, ScrollRevealDirective],
   templateUrl: './collections.component.html'
 })
 export class CollectionsComponent implements OnInit {

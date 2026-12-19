@@ -1,5 +1,5 @@
 <section class="page-hero">
- <div style="position:relative;z-index:2">
+ <div style="position:relative;z-index:2" appScrollReveal="up">
   <div class="eyebrow" style="color:#ff5a60">Shop by category</div>
   <h1 style="margin-top:16px">Our <span class="red">Collections</span></h1>
   <div class="bar"></div>
@@ -10,11 +10,13 @@
 
 <section class="sec">
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px">
-  @for (col of collections; track col.id) {
+  @for (col of collections; track col.id; let i = $index) {
    <div
     class="ph card-link"
     [style.height.px]="col.tall ? 560 : 460"
     style="position:relative;overflow:hidden"
+    appScrollReveal="up"
+    [revealDelay]="(i % 2) * 100"
     (click)="openCollection(col)">
     <div class="ph" style="position:absolute;inset:0;background-position:center" [style.background-image]="'url(' + col.image + ')'"></div>
     <div style="position:absolute;left:0;right:0;bottom:0;padding:70px 32px 28px;background:linear-gradient(0deg,rgba(0,0,0,.88),transparent);color:#fff">
@@ -34,17 +36,19 @@
 </section>
 
 <section class="dark sec">
- <div style="text-align:center">
+ <div style="text-align:center" appScrollReveal="up">
   <div class="eyebrow" style="color:#ff5a60">Featured</div>
   <h2 style="font-size:46px;margin:14px 0 46px">Comfort for every kind of day</h2>
  </div>
  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:26px">
-  @for (card of featuredCards; track card.title) {
+  @for (card of featuredCards; track card.title; let i = $index) {
    <a
     class="card-link"
     style="background:#161616;border:1px solid #262626"
     routerLink="/brands"
-    [queryParams]="{ brand: card.brand }">
+    [queryParams]="{ brand: card.brand }"
+    appScrollReveal="up"
+    [revealDelay]="i * 90">
     <div class="ph" style="height:300px" [style.background-image]="'url(' + card.image + ')'"></div>
     <div style="padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px">
      <div>

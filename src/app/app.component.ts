@@ -4,6 +4,7 @@ import { HeaderComponent } from './layout/header.component';
 import { FooterComponent } from './layout/footer.component';
 import { ScrollTopComponent } from './layout/scroll-top.component';
 import { WhatsappButtonComponent } from './layout/whatsapp-button.component';
+import { PageLoaderComponent } from './layout/page-loader.component';
 
 @Component({
   selector: 'app-root',
@@ -13,9 +14,11 @@ import { WhatsappButtonComponent } from './layout/whatsapp-button.component';
     HeaderComponent,
     FooterComponent,
     ScrollTopComponent,
-    WhatsappButtonComponent
+    WhatsappButtonComponent,
+    PageLoaderComponent
   ],
   template: `
+    <app-page-loader />
     <app-header />
     <main><router-outlet /></main>
     <app-footer />

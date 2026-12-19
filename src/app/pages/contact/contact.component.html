@@ -1,5 +1,5 @@
 <section class="page-hero" style="min-height:340px">
- <div style="position:relative;z-index:2">
+ <div style="position:relative;z-index:2" appScrollReveal="up">
   <div class="eyebrow" style="color:#ff5a60">Get in touch</div>
   <h1 style="margin-top:16px">Contact <span class="red">Us</span></h1>
   <div class="bar"></div>
@@ -9,7 +9,7 @@
 </section>
 
 <section class="sec" style="display:grid;grid-template-columns:1fr 1.1fr;gap:70px">
- <div>
+ <div appScrollReveal="left">
   <div class="eyebrow">Head Office</div>
   <h2 style="font-size:38px;margin-top:14px">StepZone Enterprises<br>India Pvt Ltd</h2>
   <div class="bar"></div>
@@ -30,7 +30,7 @@
   </a>
  </div>
 
- <form class="card" style="padding:44px;border-top:6px solid var(--red)" (ngSubmit)="submit(f)" #f="ngForm" novalidate>
+ <form class="card" style="padding:44px;border-top:6px solid var(--red)" appScrollReveal="right" (ngSubmit)="submit(f)" #f="ngForm" novalidate>
   <h3 style="font-size:26px">Send an enquiry</h3>
   <p style="font-size:14px;color:var(--mute);margin:8px 0 26px">Tell us about your store or partnership plans.</p>
 
@@ -125,6 +125,6 @@
  </form>
 </section>
 
-<section style="background:var(--red);color:#fff;padding:60px 64px;text-align:center">
+<section appScrollReveal="up" style="background:var(--red);color:#fff;padding:60px 64px;text-align:center">
  <h2 style="font-size:44px">Step in. Stand out. StepZone.</h2>
 </section>

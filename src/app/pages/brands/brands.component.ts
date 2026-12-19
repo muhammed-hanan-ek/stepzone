@@ -1,11 +1,12 @@
-import { Component, HostListener, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { BRANDS, BRAND_CATEGORIES, BrandCategory, BrandItem } from '../../data/catalog.data';
+import { BRANDS, BRAND_CATEGORIES, BrandCategory } from '../../data/catalog.data';
+import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
 
 @Component({
   selector: 'app-brands',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, ScrollRevealDirective],
   templateUrl: './brands.component.html'
 })
 export class BrandsComponent implements OnInit {
@@ -16,8 +17,7 @@ export class BrandsComponent implements OnInit {
   brands = BRANDS;
 
   selectedCategory = signal<BrandCategory>('All');
-  selectedBrand = signal<BrandItem | null>(null);
-  activeModalImage = signal<string>('');
+  activeOverlayBrand = signal<string | null>(null);
 
   filteredBrands = computed(() => {
     const category = this.selectedCategory();
@@ -46,18 +46,16 @@ export class BrandsComponent implements OnInit {
         const matchedBrand = this.brands.find(
           (b) => b.name.toLowerCase() === brandParam.toLowerCase()
         );
-        if (matchedBrand) {
-          this.selectedBrand.set(matchedBrand);
-          this.activeModalImage.set(matchedBrand.image);
-        }
+        this.activeOverlayBrand.set(matchedBrand ? matchedBrand.name : null);
       } else {
-        this.selectedBrand.set(null);
+        this.activeOverlayBrand.set(null);
       }
     });
   }
 
   selectCategory(category: BrandCategory): void {
     this.selectedCategory.set(category);
+    this.activeOverlayBrand.set(null);
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {
@@ -68,33 +66,7 @@ export class BrandsComponent implements OnInit {
     });
   }
 
-  openBrand(brand: BrandItem): void {
-    this.selectedBrand.set(brand);
-    this.activeModalImage.set(brand.image);
-    this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: { brand: brand.name },
-      queryParamsHandling: 'merge'
-    });
-  }
-
-  closeBrand(): void {
-    this.selectedBrand.set(null);
-    this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: { brand: null },
-      queryParamsHandling: 'merge'
-    });
-  }
-
-  setModalImage(img: string): void {
-    this.activeModalImage.set(img);
-  }
-
-  @HostListener('document:keydown.escape')
-  onEscape(): void {
-    if (this.selectedBrand()) {
-      this.closeBrand();
-    }
+  toggleOverlay(brandName: string): void {
+    this.activeOverlayBrand.update((current) => (current === brandName ? null : brandName));
   }
 }

@@ -1,7 +1,7 @@
 <section class="page-hero" style="padding:0;min-height:560px;background:#000">
  <div class="ph" style="position:absolute;inset:0;background-image:url(img/store.jpg);opacity:.9"></div>
  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.1))"></div>
- <div style="position:relative;z-index:2;padding:0 64px">
+ <div style="position:relative;z-index:2;padding:0 64px" appScrollReveal="up">
   <div class="eyebrow" style="color:#ff5a60">Franchise &amp; Showroom</div>
   <h1 style="margin-top:16px;font-size:84px">Let’s grow<br><span class="red">together.</span></h1>
   <div class="bar"></div>
@@ -14,8 +14,8 @@
 </section>
 
 <section class="sec" style="display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:center">
- <div class="ph" style="height:480px;background-image:url(img/showroom.jpg)"></div>
- <div>
+ <div class="ph" style="height:480px;background-image:url(img/showroom.jpg)" appScrollReveal="left"></div>
+ <div appScrollReveal="right">
   <div class="eyebrow">Showroom Concept</div>
   <h2 style="font-size:44px;margin-top:14px">Designed for a modern retail experience.</h2>
   <div class="bar"></div>
@@ -30,7 +30,7 @@
 </section>
 
 <section class="dark sec" style="display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center">
- <div style="background:#111;border:1px solid #333;padding:24px">
+ <div style="background:#111;border:1px solid #333;padding:24px" appScrollReveal="left">
   <button
    type="button"
    (click)="openFloorplan()"
@@ -40,7 +40,7 @@
    <span style="display:inline-block;margin-top:12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#bbb;font-weight:600">Click to enlarge floorplan ↗</span>
   </button>
  </div>
- <div>
+ <div appScrollReveal="right">
   <div class="eyebrow" style="color:#ff5a60">Space Required</div>
   <h2 style="font-size:46px;margin-top:14px">Ideal store<br>requirements</h2>
   <div class="bar"></div>
@@ -61,33 +61,33 @@
 </section>
 
 <section class="sec paper">
- <div style="text-align:center;margin-bottom:44px">
+ <div style="text-align:center;margin-bottom:44px" appScrollReveal="up">
   <div class="eyebrow">How to join</div>
   <h2 style="font-size:44px;margin-top:12px">Open a StepZone in 4 steps</h2>
  </div>
  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
-  <div class="card" style="padding:32px 26px;border-top:5px solid var(--red)">
+  <div class="card" style="padding:32px 26px;border-top:5px solid var(--red)" appScrollReveal="up" [revealDelay]="0">
    <div class="disp red" style="font-size:46px">01</div>
    <b class="disp" style="font-size:17px;display:block;margin-top:12px">Enquire</b>
    <p style="font-size:13.5px;color:var(--mute);line-height:1.7;margin-top:8px">Contact our trade team on <a href="tel:+919935400404" style="color:var(--ink);font-weight:600;text-decoration:underline">+91 99354 00404</a>.</p>
   </div>
-  <div class="card" style="padding:32px 26px;border-top:5px solid var(--red)">
+  <div class="card" style="padding:32px 26px;border-top:5px solid var(--red)" appScrollReveal="up" [revealDelay]="90">
    <div class="disp red" style="font-size:46px">02</div>
    <b class="disp" style="font-size:17px;display:block;margin-top:12px">Shortlist space</b>
    <p style="font-size:13.5px;color:var(--mute);line-height:1.7;margin-top:8px">Prime mall or high-street location, 900 sq. ft. minimum.</p>
   </div>
-  <div class="card" style="padding:32px 26px;border-top:5px solid var(--red)">
+  <div class="card" style="padding:32px 26px;border-top:5px solid var(--red)" appScrollReveal="up" [revealDelay]="180">
    <div class="disp red" style="font-size:46px">03</div>
    <b class="disp" style="font-size:17px;display:block;margin-top:12px">Design &amp; fit-out</b>
    <p style="font-size:13.5px;color:var(--mute);line-height:1.7;margin-top:8px">Modern StepZone showroom concept.</p>
   </div>
-  <div class="card" style="padding:32px 26px;border-top:5px solid var(--red)">
+  <div class="card" style="padding:32px 26px;border-top:5px solid var(--red)" appScrollReveal="up" [revealDelay]="270">
    <div class="disp red" style="font-size:46px">04</div>
    <b class="disp" style="font-size:17px;display:block;margin-top:12px">Launch</b>
    <p style="font-size:13.5px;color:var(--mute);line-height:1.7;margin-top:8px">Open with our curated brand mix.</p>
   </div>
  </div>
- <div style="text-align:center;margin-top:40px">
+ <div style="text-align:center;margin-top:40px" appScrollReveal="up" [revealDelay]="120">
   <a routerLink="/contact" [queryParams]="{ topic: 'Franchise' }" class="btn">Start Franchise Application</a>
  </div>
 </section>
