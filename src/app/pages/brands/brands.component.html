@@ -1,0 +1,159 @@
+<section class="page-hero">
+ <div style="position:relative;z-index:2">
+  <div class="eyebrow" style="color:#ff5a60">All collections, one destination</div>
+  <h1 style="margin-top:16px">Our <span class="red">Brands</span></h1>
+  <div class="bar"></div>
+  <p class="lead" style="color:#ddd">Authentic, trusted footwear and lifestyle brands.</p>
+ </div>
+ <div class="im" style="background-image:url(img/multi.jpg)"></div>
+</section>
+
+<section style="background:#fff;padding:24px 64px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+ <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center" role="group" aria-label="Filter brands by category">
+  @for (cat of categories; track cat) {
+   <button
+    type="button"
+    [class]="selectedCategory() === cat ? 'btn' : 'btn o'"
+    style="padding:10px 20px;font-size:12px"
+    [attr.aria-pressed]="selectedCategory() === cat"
+    (click)="selectCategory(cat)">
+    {{ cat }}
+   </button>
+  }
+ </div>
+ <div style="font-size:13px;color:var(--mute);font-weight:600;display:flex;align-items:center;gap:12px">
+  <span>Showing {{ filteredBrands().length }} {{ filteredBrands().length === 1 ? 'brand' : 'brands' }}</span>
+  @if (selectedCategory() !== 'All') {
+   <button
+    type="button"
+    (click)="selectCategory('All')"
+    style="background:none;border:0;color:var(--red);font:700 12px Poppins;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:underline">
+    Reset
+   </button>
+  }
+ </div>
+</section>
+
+<section class="sec paper">
+ @if (filteredBrands().length === 0) {
+  <div class="card" style="padding:48px;text-align:center">
+   <h3 style="font-size:24px">No brands found in this category</h3>
+   <p style="color:var(--mute);margin:12px 0 24px">Try another filter or view all brands stocked at StepZone.</p>
+   <button type="button" class="btn" (click)="selectCategory('All')">Show All Brands</button>
+  </div>
+ } @else {
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:30px">
+   @for (brand of filteredBrands(); track brand.name) {
+    <article
+     class="card card-link"
+     style="overflow:hidden"
+     (click)="openBrand(brand)">
+     <div class="ph" style="height:290px;background-position:center" [style.background-image]="'url(' + brand.image + ')'"></div>
+     <div style="padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px">
+      <div>
+       <b class="disp" style="font-size:20px">{{ brand.name }}</b>
+       <div style="font-size:13.5px;color:var(--mute);margin-top:6px">{{ brand.tagline }}</div>
+       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">
+        @for (cat of brand.categories; track cat) {
+         <span class="tag">{{ cat }}</span>
+        }
+       </div>
+      </div>
+      <button
+       type="button"
+       class="btn"
+       style="padding:10px 18px;font-size:12px;flex-shrink:0"
+       (click)="$event.stopPropagation(); openBrand(brand)">
+       View
+      </button>
+     </div>
+    </article>
+   }
+  </div>
+ }
+</section>
+
+<section class="sec" style="display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center">
+ <div class="ph" style="height:440px;background-image:url(img/multi.jpg)"></div>
+ <div>
+  <div class="eyebrow">And more</div>
+  <h2 style="font-size:44px;margin-top:14px">Good shoes take you good places.</h2>
+  <div class="bar"></div>
+  <p class="lead">Beyond our core partners, StepZone stocks a growing range of globally loved names — always genuine, always premium.</p>
+  <div style="margin-top:30px">
+   <a routerLink="/contact" [queryParams]="{ topic: 'Brand partnership' }" class="btn">Become a brand partner</a>
+  </div>
+ </div>
+</section>
+
+@if (selectedBrand(); as brand) {
+ <div class="modal-backdrop" (click)="closeBrand()" role="dialog" aria-modal="true" [attr.aria-label]="brand.name + ' details'">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+   <button type="button" class="modal-close" (click)="closeBrand()" aria-label="Close modal">×</button>
+   <div style="display:grid;grid-template-columns:1fr 1.15fr">
+    <div style="background:var(--paper);display:flex;flex-direction:column">
+     <div class="ph" style="min-height:340px;height:100%" [style.background-image]="'url(' + activeModalImage() + ')'"></div>
+     @if (brand.secondaryImage) {
+      <div style="display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid var(--line)">
+       <button
+        type="button"
+        (click)="setModalImage(brand.image)"
+        [style.border-color]="activeModalImage() === brand.image ? 'var(--red)' : 'var(--line)'"
+        style="width:72px;height:52px;border:2px solid var(--line);padding:0;cursor:pointer;background-size:cover;background-position:center"
+        [style.background-image]="'url(' + brand.image + ')'"
+        [attr.aria-label]="brand.name + ' view 1'"></button>
+       <button
+        type="button"
+        (click)="setModalImage(brand.secondaryImage)"
+        [style.border-color]="activeModalImage() === brand.secondaryImage ? 'var(--red)' : 'var(--line)'"
+        style="width:72px;height:52px;border:2px solid var(--line);padding:0;cursor:pointer;background-size:cover;background-position:center"
+        [style.background-image]="'url(' + brand.secondaryImage + ')'"
+        [attr.aria-label]="brand.name + ' view 2'"></button>
+      </div>
+     }
+    </div>
+    <div style="padding:36px 34px">
+     <div class="eyebrow">Featured Brand Partner</div>
+     <h2 style="font-size:34px;margin-top:10px">{{ brand.name }}</h2>
+     <p style="font-size:14px;font-weight:600;color:var(--red);margin-top:6px">{{ brand.tagline }}</p>
+     <div class="bar" style="margin:18px 0"></div>
+     <p style="font-size:15px;line-height:1.7;color:#444">{{ brand.description }}</p>
+     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
+      @for (cat of brand.categories; track cat) {
+       <button
+        type="button"
+        class="tag"
+        style="cursor:pointer"
+        (click)="selectCategory(cat)">
+        {{ cat }}
+       </button>
+      }
+     </div>
+     <ul style="list-style:none;margin-top:20px;display:grid;gap:8px;font-size:14px">
+      @for (item of brand.highlights; track item) {
+       <li style="display:flex;align-items:center;gap:10px">
+        <span style="color:var(--red);font-weight:800">✓</span>
+        <span>{{ item }}</span>
+       </li>
+      }
+     </ul>
+     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+      <a
+       routerLink="/contact"
+       [queryParams]="{ topic: 'Brand partnership', brand: brand.name }"
+       class="btn"
+       style="padding:12px 22px;font-size:12px">
+       Enquire About {{ brand.name }}
+      </a>
+      <a
+       routerLink="/showroom"
+       class="btn o"
+       style="padding:10px 20px;font-size:12px">
+       Store &amp; Franchise
+      </a>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+}

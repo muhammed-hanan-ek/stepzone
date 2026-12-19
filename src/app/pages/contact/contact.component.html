@@ -1,0 +1,130 @@
+<section class="page-hero" style="min-height:340px">
+ <div style="position:relative;z-index:2">
+  <div class="eyebrow" style="color:#ff5a60">Get in touch</div>
+  <h1 style="margin-top:16px">Contact <span class="red">Us</span></h1>
+  <div class="bar"></div>
+  <p class="lead" style="color:#ddd">For trade enquiries and franchise partnerships.</p>
+ </div>
+ <div class="im" style="background-image:url(img/endhero.jpg)"></div>
+</section>
+
+<section class="sec" style="display:grid;grid-template-columns:1fr 1.1fr;gap:70px">
+ <div>
+  <div class="eyebrow">Head Office</div>
+  <h2 style="font-size:38px;margin-top:14px">StepZone Enterprises<br>India Pvt Ltd</h2>
+  <div class="bar"></div>
+  <div style="display:grid;gap:26px;font-size:16px;line-height:1.7">
+   <div style="display:flex;gap:18px"><b class="red disp" style="width:90px;font-size:13px;letter-spacing:.12em;padding-top:4px">Address</b><span>316/1a1 Kappan (H), Padapparambu,<br>Kannamangalam, Malappuram,<br>Tirurangadi, Kerala, India – 676304</span></div>
+   <div style="display:flex;gap:18px"><b class="red disp" style="width:90px;font-size:13px;letter-spacing:.12em;padding-top:4px">Trade</b><a href="tel:+919935400404" style="font-weight:700;font-size:22px;color:var(--ink);text-decoration:none">+91 99354 00404</a></div>
+   <div style="display:flex;gap:18px"><b class="red disp" style="width:90px;font-size:13px;letter-spacing:.12em;padding-top:4px">Email</b><a href="mailto:stepzone.india@gmail.com" style="color:var(--ink);text-decoration:underline">stepzone.india&#64;gmail.com</a></div>
+   <div style="display:flex;gap:18px"><b class="red disp" style="width:90px;font-size:13px;letter-spacing:.12em;padding-top:4px">Web</b><a href="https://www.stepzone.in" target="_blank" rel="noopener noreferrer" style="color:var(--ink);text-decoration:underline">www.stepzone.in</a></div>
+   <div style="display:flex;gap:18px"><b class="red disp" style="width:90px;font-size:13px;letter-spacing:.12em;padding-top:4px">Social</b><span>Facebook · Instagram · X &nbsp;—&nbsp; <b>&#64;Stepzone</b></span></div>
+  </div>
+  <a
+   href="https://maps.google.com/?q=Tirurangadi,Malappuram,Kerala+676304"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="margin-top:40px;height:210px;background:repeating-linear-gradient(45deg,#efeeec,#efeeec 14px,#e8e6e2 14px,#e8e6e2 28px);display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;color:var(--ink);font-weight:700;letter-spacing:.1em;border:1px solid var(--line);text-decoration:none">
+   <span>MAP · TIRURANGADI, KERALA</span>
+   <span class="red" style="font-size:12px;letter-spacing:.14em">OPEN IN GOOGLE MAPS ↗</span>
+  </a>
+ </div>
+
+ <form class="card" style="padding:44px;border-top:6px solid var(--red)" (ngSubmit)="submit(f)" #f="ngForm" novalidate>
+  <h3 style="font-size:26px">Send an enquiry</h3>
+  <p style="font-size:14px;color:var(--mute);margin:8px 0 26px">Tell us about your store or partnership plans.</p>
+
+  <label class="fl" for="contact-name">Full name</label>
+  <input
+   id="contact-name"
+   class="inp"
+   [class.err]="submitted && nameCtrl.invalid"
+   name="name"
+   [(ngModel)]="model.name"
+   #nameCtrl="ngModel"
+   required>
+  @if (submitted && nameCtrl.invalid) {
+   <div class="field-err">Please enter your full name.</div>
+  }
+
+  <label class="fl" for="contact-phone">Phone</label>
+  <input
+   id="contact-phone"
+   class="inp"
+   [class.err]="submitted && phoneCtrl.invalid"
+   name="phone"
+   type="tel"
+   [(ngModel)]="model.phone"
+   #phoneCtrl="ngModel"
+   required>
+  @if (submitted && phoneCtrl.invalid) {
+   <div class="field-err">Please enter a valid contact phone number.</div>
+  }
+
+  <label class="fl" for="contact-email">Email</label>
+  <input
+   id="contact-email"
+   class="inp"
+   [class.err]="submitted && emailCtrl.invalid"
+   name="email"
+   type="email"
+   [(ngModel)]="model.email"
+   #emailCtrl="ngModel"
+   required
+   email>
+  @if (submitted && emailCtrl.invalid) {
+   <div class="field-err">Please enter a valid email address.</div>
+  }
+
+  <label class="fl">I’m interested in</label>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+   @for (t of topics; track t) {
+    <button type="button" class="chip" [class.on]="model.topic === t" (click)="selectTopic(t)">{{ t }}</button>
+   }
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;gap:12px">
+   <label class="fl" for="contact-message" style="margin-bottom:0">Message</label>
+   @if (isCustomMessage()) {
+    <button
+     type="button"
+     (click)="applySuggestedMessage()"
+     style="background:none;border:0;padding:0;color:var(--red);font:700 11px Poppins;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:underline">
+     Reset to {{ model.topic }} template
+    </button>
+   }
+  </div>
+  <textarea
+   id="contact-message"
+   class="inp"
+   style="height:130px"
+   name="message"
+   [(ngModel)]="model.message"
+   (ngModelChange)="onMessageInput($event)"></textarea>
+
+  <button class="btn" style="width:100%;text-align:center" type="submit">Submit enquiry</button>
+
+  @if (sent) {
+   <div style="margin-top:20px;padding:18px;background:var(--paper);border-left:4px solid var(--red)">
+    <p style="color:var(--ink);font-weight:700;font-size:14px">
+     Thank you! Your {{ model.topic }} enquiry is ready in your email app.
+    </p>
+    <p style="color:var(--mute);font-size:13px;margin-top:6px">
+     If your email app didn’t open automatically, you can copy the details below and email stepzone.india&#64;gmail.com.
+    </p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+     <button type="button" class="btn" style="padding:10px 16px;font-size:11px" (click)="copyDetails()">
+      {{ copied ? 'Copied!' : 'Copy enquiry details' }}
+     </button>
+     <button type="button" class="btn o" style="padding:8px 14px;font-size:11px" (click)="resetForm(f)">
+      New enquiry
+     </button>
+    </div>
+   </div>
+  }
+ </form>
+</section>
+
+<section style="background:var(--red);color:#fff;padding:60px 64px;text-align:center">
+ <h2 style="font-size:44px">Step in. Stand out. StepZone.</h2>
+</section>
