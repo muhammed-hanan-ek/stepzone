@@ -20,6 +20,8 @@ export interface BrandItem {
   tagline: string;
   image: string;
   smImage: string;
+  mobileImage?: string;
+  bgColor?: string;
   width: number;
   height: number;
   alt: string;
@@ -40,6 +42,8 @@ export const BRANDS: BrandItem[] = [
     tagline: 'Comfort that performs',
     image: 'img/skechers.jpg',
     smImage: 'img/sm/skechers.jpg',
+    mobileImage: 'img/mobile/skechers.jpg',
+    bgColor: '#dff2fc',
     width: 900,
     height: 675,
     alt: 'Skechers performance walking and casual sneakers available at StepZone',
@@ -53,6 +57,8 @@ export const BRANDS: BrandItem[] = [
     tagline: 'A truly epic collection',
     image: 'img/crocs_card.jpg',
     smImage: 'img/sm/crocs_card.jpg',
+    mobileImage: 'img/mobile/crocs.jpg',
+    bgColor: '#ffffff',
     width: 900,
     height: 675,
     alt: 'Crocs clogs, sandals, and Jibbitz collection at StepZone footwear stores',
@@ -67,8 +73,10 @@ export const BRANDS: BrandItem[] = [
     tagline: 'Parisian formal elegance',
     image: 'img/pierrecardin.jpg',
     smImage: 'img/sm/pierrecardin.jpg',
-    width: 1152,
-    height: 864,
+    mobileImage: 'img/mobile/pierrecardin.jpg',
+    bgColor: '#1a1a1a',
+    width: 900,
+    height: 675,
     alt: 'Pierre Cardin Paris luxury leather formal shoes and brogues at StepZone',
     categories: ['Formal', 'Casual'],
     description:
@@ -80,6 +88,8 @@ export const BRANDS: BrandItem[] = [
     tagline: 'Authentic footwear collection',
     image: 'img/leecooper.jpg',
     smImage: 'img/sm/leecooper.jpg',
+    mobileImage: 'img/mobile/leecooper.jpg',
+    bgColor: '#ffffff',
     width: 900,
     height: 675,
     alt: 'Lee Cooper authentic sneakers and casual leather footwear at StepZone',
@@ -93,6 +103,8 @@ export const BRANDS: BrandItem[] = [
     tagline: 'Step forward in style',
     image: 'img/redtape.jpg',
     smImage: 'img/sm/redtape.jpg',
+    mobileImage: 'img/mobile/redtape.jpg',
+    bgColor: '#ffffff',
     width: 900,
     height: 675,
     alt: 'Red Tape trendy sneakers, athleisure, and formal footwear at StepZone',
@@ -106,6 +118,8 @@ export const BRANDS: BrandItem[] = [
     tagline: 'Level up your training',
     image: 'img/abros_card.jpg',
     smImage: 'img/sm/abros_card.jpg',
+    mobileImage: 'img/mobile/abros.jpg',
+    bgColor: '#e7e8e8',
     width: 900,
     height: 675,
     alt: 'Abros sports running and training shoes at StepZone',
@@ -318,8 +332,8 @@ export const FEATURED_COLLECTION_CARDS: FeaturedCollectionCard[] = [
     subtitle: 'Parisian formal leather craftsmanship',
     image: 'img/pierrecardin.jpg',
     smImage: 'img/sm/pierrecardin.jpg',
-    width: 1152,
-    height: 864,
+    width: 900,
+    height: 675,
     alt: 'Pierre Cardin Paris formal leather shoes at StepZone',
     brand: 'Pierre Cardin'
   }

@@ -32,14 +32,14 @@
 <section appScrollReveal="fade" class="brand-marquee" aria-label="Featured footwear brands">
  <div class="brand-marquee-track">
   <div class="brand-marquee-group">
-   @for (brand of tickerBrands; track brand) {
-    <a class="ticker-link" routerLink="/brands" [queryParams]="{ brand }">{{ brand }}</a>
+   @for (brand of tickerBrands; track brand.label) {
+    <a class="ticker-link" routerLink="/brands" [queryParams]="brand.queryBrand ? { brand: brand.queryBrand } : null">{{ brand.label }}</a>
     <span class="red" aria-hidden="true">/</span>
    }
   </div>
   <div class="brand-marquee-group" aria-hidden="true">
-   @for (brand of tickerBrands; track brand) {
-    <a class="ticker-link" routerLink="/brands" [queryParams]="{ brand }" tabindex="-1">{{ brand }}</a>
+   @for (brand of tickerBrands; track brand.label) {
+    <a class="ticker-link" routerLink="/brands" [queryParams]="brand.queryBrand ? { brand: brand.queryBrand } : null" tabindex="-1">{{ brand.label }}</a>
     <span class="red">/</span>
    }
   </div>
@@ -61,32 +61,33 @@
     <article
      class="brand-slide"
      [class.active-details]="tappedBrand() === brand.name"
+     [style.background-color]="brand.bgColor || '#0A0A0A'"
      tabindex="0"
      (click)="toggleBrandDetails(brand.name)">
-     <img
-      [src]="brand.image"
-      [srcset]="srcset(brand.image, brand.width)"
-      sizes="(max-width: 980px) 100vw, 50vw"
-      alt=""
-      aria-hidden="true"
-      class="brand-slide-ambient"
-      decoding="async">
-     <img
-      [src]="brand.image"
-      [srcset]="srcset(brand.image, brand.width)"
-      sizes="(max-width: 980px) 100vw, 50vw"
-      [width]="brand.width"
-      [height]="brand.height"
-      [alt]="brand.alt"
-      class="brand-slide-img"
-      decoding="async">
+     <picture class="brand-slide-picture">
+      @if (brand.mobileImage) {
+       <source media="(max-width: 980px)" [srcset]="brand.mobileImage">
+      }
+      <img
+       [src]="brand.image"
+       [srcset]="srcset(brand.image, brand.width)"
+       sizes="(max-width: 980px) 100vw, 50vw"
+       [width]="brand.width"
+       [height]="brand.height"
+       [alt]="brand.alt"
+       class="brand-slide-img"
+       decoding="async">
+     </picture>
 
      <div class="brand-slide-caption">
       <div>
        <h3 style="font-size:48px;color:#fff">{{ brand.name }}</h3>
        <p style="font-size:16px;color:#e5e5e5;margin-top:6px">{{ brand.tagline }}</p>
       </div>
-      <span class="brand-hover-hint">Hover for details · Scroll to explore →</span>
+      <span class="brand-hover-hint">
+       <span class="hint-desktop">Hover for details · Scroll to explore →</span>
+       <span class="hint-mobile">Tap for details · Scroll →</span>
+      </span>
      </div>
 
      <div class="brand-hover-details">

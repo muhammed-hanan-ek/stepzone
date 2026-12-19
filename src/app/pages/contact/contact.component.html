@@ -21,12 +21,12 @@
   <div class="eyebrow">Head Office</div>
   <h2 style="font-size:38px;margin-top:14px">StepZone Enterprises<br>India Pvt Ltd</h2>
   <div class="bar"></div>
-  <div style="display:grid;gap:26px;font-size:16px;line-height:1.7">
-   <div style="display:flex;gap:18px"><b class="red disp" style="width:90px;font-size:13px;letter-spacing:.12em;padding-top:4px">Address</b><span>316/1a1 Kappan (H), Padapparambu,<br>Kannamangalam, Malappuram,<br>Tirurangadi, Kerala, India – 676304</span></div>
-   <div style="display:flex;gap:18px"><b class="red disp" style="width:90px;font-size:13px;letter-spacing:.12em;padding-top:4px">Trade</b><a href="tel:+919935400404" style="font-weight:700;font-size:22px;color:var(--ink);text-decoration:none">+91 99354 00404</a></div>
-   <div style="display:flex;gap:18px"><b class="red disp" style="width:90px;font-size:13px;letter-spacing:.12em;padding-top:4px">Email</b><a href="mailto:stepzone.india@gmail.com" style="color:var(--ink);text-decoration:underline">stepzone.india&#64;gmail.com</a></div>
-   <div style="display:flex;gap:18px"><b class="red disp" style="width:90px;font-size:13px;letter-spacing:.12em;padding-top:4px">Web</b><a href="https://www.stepzonein.com" target="_blank" rel="noopener noreferrer" style="color:var(--ink);text-decoration:underline">www.stepzonein.com</a></div>
-   <!-- <div style="display:flex;gap:18px"><b class="red disp" style="width:90px;font-size:13px;letter-spacing:.12em;padding-top:4px">Social</b><span>Facebook · Instagram · X &nbsp;—&nbsp; <b>&#64;Stepzone</b></span></div> -->
+  <div style="display:grid;gap:22px;font-size:16px;line-height:1.7">
+   <div class="contact-info-row"><b class="red disp contact-info-label">Address</b><span>316/1a1 Kappan (H), Padapparambu,<br>Kannamangalam, Malappuram,<br>Tirurangadi, Kerala, India – 676304</span></div>
+   <div class="contact-info-row"><b class="red disp contact-info-label">Trade</b><div class="contact-phones"><a href="tel:+919935400404">+91 99354 00404</a><a href="tel:+918606400404">+91 86064 00404</a></div></div>
+   <div class="contact-info-row"><b class="red disp contact-info-label">Email</b><a href="mailto:stepzone.india@gmail.com" style="color:var(--ink);text-decoration:underline;word-break:break-word">stepzone.india&#64;gmail.com</a></div>
+   <div class="contact-info-row"><b class="red disp contact-info-label">Web</b><a href="https://www.stepzonein.com" target="_blank" rel="noopener noreferrer" style="color:var(--ink);text-decoration:underline">www.stepzonein.com</a></div>
+   <div class="contact-info-row"><b class="red disp contact-info-label">Instagram</b><a href="https://www.instagram.com/stepzone944?utm_source=qr&amp;knvt=MWwzd3kxNGp6dGJ1OQ==" target="_blank" rel="noopener noreferrer" style="color:var(--ink);text-decoration:underline;font-weight:600">&#64;stepzone944</a></div>
   </div>
   <div style="position:relative;margin-top:40px;height:240px;overflow:hidden;border:1px solid var(--line)">
    <iframe
@@ -47,7 +47,7 @@
   </div>
  </div>
 
- <form class="card" style="padding:44px;border-top:6px solid var(--red)" appScrollReveal="right" (ngSubmit)="submit(f)" #f="ngForm" novalidate>
+ <form class="card contact-form-card" appScrollReveal="right" (ngSubmit)="submit(f)" #f="ngForm" novalidate>
   <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
    <label for="contact-website">Website</label>
    <input id="contact-website" name="website" [(ngModel)]="model.website" tabindex="-1" autocomplete="off">

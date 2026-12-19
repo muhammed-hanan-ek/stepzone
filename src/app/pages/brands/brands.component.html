@@ -16,26 +16,25 @@
   decoding="async">
 </section>
 
-<section appScrollReveal="fade" style="background:#fff;padding:24px 64px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
- <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center" role="group" aria-label="Filter brands by category">
+<section appScrollReveal="fade" class="brands-filter-bar">
+ <div class="brands-filter-pills" role="group" aria-label="Filter brands by category">
   @for (cat of categories; track cat) {
    <button
     type="button"
-    [class]="selectedCategory() === cat ? 'btn' : 'btn o'"
-    style="padding:10px 20px;font-size:12px"
+    [class]="selectedCategory() === cat ? 'btn filter-pill' : 'btn o filter-pill'"
     [attr.aria-pressed]="selectedCategory() === cat"
     (click)="selectCategory(cat)">
     {{ cat }}
    </button>
   }
  </div>
- <div style="font-size:13px;color:var(--mute);font-weight:600;display:flex;align-items:center;gap:12px">
+ <div class="brands-filter-meta">
   <span>Showing {{ filteredBrands().length }} {{ filteredBrands().length === 1 ? 'brand' : 'brands' }}</span>
   @if (selectedCategory() !== 'All') {
    <button
     type="button"
     (click)="selectCategory('All')"
-    style="background:none;border:0;color:var(--red);font:700 12px Poppins;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:underline">
+    class="brands-filter-reset">
     Reset
    </button>
   }
@@ -71,7 +70,7 @@
        loading="lazy"
        decoding="async">
      </div>
-     <div style="padding:22px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px">
+     <div class="brand-page-card-footer">
       <div>
        <b class="disp" style="font-size:20px">{{ brand.name }}</b>
        <div style="font-size:13.5px;color:var(--mute);margin-top:6px">{{ brand.tagline }}</div>
@@ -81,7 +80,10 @@
         }
        </div>
       </div>
-      <span style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);flex-shrink:0">Hover for details</span>
+      <span class="brand-card-hint">
+       <span class="hint-desktop">Hover for details</span>
+       <span class="hint-mobile">Tap for details</span>
+      </span>
      </div>
 
      <div class="brand-page-overlay">

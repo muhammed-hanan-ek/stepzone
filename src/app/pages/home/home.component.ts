@@ -24,15 +24,22 @@ export class HomeComponent implements AfterViewInit {
   private platformId = inject(PLATFORM_ID);
   @ViewChild('brandsRunway') brandsRunway?: ElementRef<HTMLElement>;
 
-  tickerBrands = [
-    'Skechers',
-    'Crocs',
-    'Pierre Cardin',
-    'Lee Cooper',
-    'Red Tape',
-    'Abros',
-    'Buckaroo',
-    'Bata Bonkerz'
+  tickerBrands: { label: string; queryBrand?: string }[] = [
+    { label: 'Skechers', queryBrand: 'Skechers' },
+    { label: 'Crocs', queryBrand: 'Crocs' },
+    { label: 'Pierre Cardin', queryBrand: 'Pierre Cardin' },
+    { label: 'Lee Cooper', queryBrand: 'Lee Cooper' },
+    { label: 'Red Tape', queryBrand: 'Red Tape' },
+    { label: 'Abros', queryBrand: 'Abros' },
+    { label: 'Buckaroo', queryBrand: 'Buckaroo' },
+    { label: 'Bata Bonkerz', queryBrand: 'Bata Bonkerz' },
+    { label: 'Nike' },
+    { label: 'Adidas' },
+    { label: 'ID', queryBrand: 'ID' },
+    { label: 'ASICS' },
+    { label: 'Birkenstock' },
+    { label: 'Woodland' },
+    { label: 'Happenstance', queryBrand: 'Perfect by Happenstance' }
   ];
   featuredBrands = BRANDS.slice(0, 6);
   collections = COLLECTIONS;
