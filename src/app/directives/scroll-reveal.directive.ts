@@ -1,4 +1,5 @@
-import { AfterViewInit, Directive, ElementRef, Input, OnDestroy, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { AfterViewInit, Directive, ElementRef, Input, OnDestroy, PLATFORM_ID, inject } from '@angular/core';
 
 export type RevealVariant = 'up' | 'left' | 'right' | 'scale' | 'fade';
 
@@ -8,6 +9,7 @@ export type RevealVariant = 'up' | 'left' | 'right' | 'scale' | 'fade';
 })
 export class ScrollRevealDirective implements AfterViewInit, OnDestroy {
   private el = inject<ElementRef<HTMLElement>>(ElementRef);
+  private platformId = inject(PLATFORM_ID);
   private observer?: IntersectionObserver;
 
   @Input('appScrollReveal') variant: RevealVariant | '' = 'up';
@@ -22,7 +24,7 @@ export class ScrollRevealDirective implements AfterViewInit, OnDestroy {
       node.style.transitionDelay = `${this.revealDelay}ms`;
     }
 
-    if (typeof IntersectionObserver === 'undefined') {
+    if (!isPlatformBrowser(this.platformId) || typeof IntersectionObserver === 'undefined') {
       node.classList.add('is-visible');
       return;
     }

@@ -3,7 +3,8 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import {
   COLLECTIONS,
   CollectionItem,
-  FEATURED_COLLECTION_CARDS
+  FEATURED_COLLECTION_CARDS,
+  buildResponsiveSrcset
 } from '../../data/catalog.data';
 import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
 
@@ -20,6 +21,7 @@ export class CollectionsComponent implements OnInit {
   collections = COLLECTIONS;
   featuredCards = FEATURED_COLLECTION_CARDS;
   selectedCollection = signal<CollectionItem | null>(null);
+  srcset = buildResponsiveSrcset;
 
   ngOnInit(): void {
     this.route.queryParams.subscribe((params) => {

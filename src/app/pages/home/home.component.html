@@ -14,7 +14,19 @@
    <div appScrollReveal="up" [revealDelay]="240"><b class="disp" style="font-size:20px">Succeed</b><div style="font-size:13px;color:var(--mute);margin-top:6px;width:150px">Walk with confidence every day.</div></div>
   </div>
  </div>
- <div class="ph" appScrollReveal="fade" style="position:absolute;right:0;top:0;width:56%;height:720px;background-image:url(img/hero.jpg);background-position:left center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%)"></div>
+ <div class="hero-media" appScrollReveal="fade">
+  <img
+   src="img/hero.jpg"
+   srcset="img/sm/hero.jpg 640w, img/hero.jpg 1000w"
+   sizes="(max-width: 980px) 100vw, 56vw"
+   width="1000"
+   height="1250"
+   alt="StepZone premium multi-brand footwear collection showcase"
+   class="img-cover"
+   style="object-position:left center"
+   fetchpriority="high"
+   decoding="async">
+ </div>
 </section>
 
 <section appScrollReveal="fade" class="brand-marquee" aria-label="Featured footwear brands">
@@ -44,20 +56,34 @@
 
 <section #brandsRunway class="brands-scroll-runway" aria-label="Our Brands showcase">
  <div class="brands-sticky-viewport" (wheel)="onHorizontalWheel($event)">
-  <div
-   class="brands-track"
-   [style.transform]="trackTransform()">
+  <div class="brands-track" [style.transform]="trackTransform()">
    @for (brand of featuredBrands; track brand.name) {
     <article
      class="brand-slide"
      [class.active-details]="tappedBrand() === brand.name"
      tabindex="0"
      (click)="toggleBrandDetails(brand.name)">
-     <div class="brand-slide-bg" [style.background-image]="'url(' + brand.image + ')'"></div>
+     <img
+      [src]="brand.image"
+      [srcset]="srcset(brand.image, brand.width)"
+      sizes="(max-width: 980px) 100vw, 50vw"
+      alt=""
+      aria-hidden="true"
+      class="brand-slide-ambient"
+      decoding="async">
+     <img
+      [src]="brand.image"
+      [srcset]="srcset(brand.image, brand.width)"
+      sizes="(max-width: 980px) 100vw, 50vw"
+      [width]="brand.width"
+      [height]="brand.height"
+      [alt]="brand.alt"
+      class="brand-slide-img"
+      decoding="async">
 
      <div class="brand-slide-caption">
       <div>
-       <h3 style="font-size:52px;color:#fff">{{ brand.name }}</h3>
+       <h3 style="font-size:48px;color:#fff">{{ brand.name }}</h3>
        <p style="font-size:16px;color:#e5e5e5;margin-top:6px">{{ brand.tagline }}</p>
       </div>
       <span class="brand-hover-hint">Hover for details · Scroll to explore →</span>
@@ -66,7 +92,7 @@
      <div class="brand-hover-details">
       <div class="brand-hover-content">
        <div class="eyebrow" style="color:#ff5a60">Featured Brand</div>
-       <h3 style="font-size:54px;color:#fff;margin-top:10px">{{ brand.name }}</h3>
+       <h3 style="font-size:48px;color:#fff;margin-top:10px">{{ brand.name }}</h3>
        <p style="font-size:18px;font-weight:600;color:#ff5a60;margin-top:8px">{{ brand.tagline }}</p>
        <div class="bar"></div>
        <p style="font-size:16px;line-height:1.75;color:#f3f3f3;max-width:600px">{{ brand.description }}</p>
@@ -94,7 +120,18 @@
 </section>
 
 <section class="sec" style="display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center">
- <div class="ph" style="height:540px;background-image:url(img/about.jpg);background-position:center" appScrollReveal="left"></div>
+ <div class="media-box media-box-tall" appScrollReveal="left">
+  <img
+   src="img/about.jpg"
+   srcset="img/sm/about.jpg 640w, img/about.jpg 900w"
+   sizes="(max-width: 980px) 100vw, 45vw"
+   width="900"
+   height="1687"
+   alt="StepZone showroom curated lifestyle and athletic footwear display"
+   class="img-cover"
+   loading="lazy"
+   decoding="async">
+ </div>
  <div appScrollReveal="right">
   <div class="eyebrow">Why StepZone</div>
   <h2 style="font-size:48px;margin-top:14px">Style, authenticity<br>&amp; <span class="red">comfort.</span></h2>
@@ -118,7 +155,18 @@
   <p class="lead">Premium design, wide display, comfortable trial areas and strong brand presentation — built for an excellent shopping experience.</p>
   <div style="margin-top:34px;display:flex;gap:16px"><a routerLink="/showroom" class="btn">Franchise Details</a></div>
  </div>
- <div class="ph" style="min-height:520px;background-image:url(img/store.jpg)" appScrollReveal="right"></div>
+ <div class="media-box media-box-store" appScrollReveal="right">
+  <img
+   src="img/store.jpg"
+   srcset="img/sm/store.jpg 640w, img/store.jpg 1400w"
+   sizes="(max-width: 980px) 100vw, 54vw"
+   width="1400"
+   height="1050"
+   alt="Modern StepZone multi-brand footwear showroom interior"
+   class="img-cover"
+   loading="lazy"
+   decoding="async">
+ </div>
 </section>
 
 <section class="sec" style="text-align:center;background:linear-gradient(180deg,#fff,var(--paper))">
@@ -129,7 +177,18 @@
  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:left">
   @for (col of collections; track col.id; let i = $index) {
    <a class="card card-link" style="overflow:hidden" routerLink="/collections" [queryParams]="{ category: col.id }" appScrollReveal="up" [revealDelay]="i * 90">
-    <div class="ph" style="height:250px" [style.background-image]="'url(' + col.image + ')'"></div>
+    <div class="media-box-43">
+     <img
+      [src]="col.image"
+      [srcset]="srcset(col.image, col.width)"
+      sizes="(max-width: 980px) 100vw, 24vw"
+      [width]="col.width"
+      [height]="col.height"
+      [alt]="col.alt"
+      class="img-cover"
+      loading="lazy"
+      decoding="async">
+    </div>
     <div style="padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px">
      <div>
       <b class="disp" style="font-size:16px">{{ col.id === 'womens' ? 'Women’s & Bags' : col.id === 'travel' ? 'Travel' : col.id === 'accessories' ? 'Accessories' : col.title }}</b>

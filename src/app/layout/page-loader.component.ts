@@ -1,4 +1,5 @@
-import { Component, OnDestroy, OnInit, computed, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, OnDestroy, OnInit, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 
 interface FootwearIcon {
   id: string;
@@ -80,6 +81,7 @@ interface FootwearIcon {
   `
 })
 export class PageLoaderComponent implements OnInit, OnDestroy {
+  private platformId = inject(PLATFORM_ID);
   private cycleTimer?: ReturnType<typeof setInterval>;
   private hideTimer?: ReturnType<typeof setTimeout>;
 
@@ -95,13 +97,15 @@ export class PageLoaderComponent implements OnInit, OnDestroy {
     { id: 'clog', label: 'Comfort Clogs' }
   ];
 
-  visible = signal(true);
+  visible = signal(isPlatformBrowser(this.platformId));
   activeIndex = signal(0);
 
   activeIcon = computed(() => this.icons[this.activeIndex()]);
 
   ngOnInit(): void {
-    this.startLoader();
+    if (isPlatformBrowser(this.platformId)) {
+      this.startLoader();
+    }
   }
 
   ngOnDestroy(): void {

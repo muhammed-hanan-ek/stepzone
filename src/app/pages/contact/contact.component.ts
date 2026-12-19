@@ -1,6 +1,7 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
+import emailjs from '@emailjs/browser';
 import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
 
 @Component({
@@ -12,12 +13,21 @@ import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive'
 export class ContactComponent implements OnInit {
   private route = inject(ActivatedRoute);
 
+  private readonly serviceId = 'service_9thtjnk';
+  private readonly adminTemplateId = 'template_i7r239g';
+  private readonly customerTemplateId = 'template_i5fripk';
+  private readonly publicKey = 't_IMhkWkCiR8Nwwdl';
+
   topics = ['Franchise', 'Brand partnership', 'General'];
-  model = { name: '', phone: '', email: '', topic: 'Franchise', message: '' };
+  model = { name: '', phone: '', email: '', topic: 'Franchise', message: '', website: '' };
+
   submitted = false;
-  sent = false;
-  copied = false;
+  sending = signal(false);
+  sent = signal(false);
+  sendError = signal('');
+  copied = signal(false);
   messageEdited = false;
+  private lastSentAt = 0;
 
   private queryBrand?: string;
   private queryInterest?: string;
@@ -72,27 +82,59 @@ export class ContactComponent implements OnInit {
     );
   }
 
-  submit(form: NgForm): void {
+  async submit(form: NgForm): Promise<void> {
     this.submitted = true;
-    this.copied = false;
+    this.copied.set(false);
+    this.sendError.set('');
 
-    if (form.invalid) {
+    if (form.invalid || this.sending()) {
       return;
     }
 
-    const body = this.buildEnquiryText();
-    const mailtoUrl = `mailto:stepzone.india@gmail.com?subject=${encodeURIComponent(
-      'StepZone enquiry – ' + this.model.topic
-    )}&body=${encodeURIComponent(body)}`;
+    // Honeypot anti-spam check
+    if (this.model.website.trim()) {
+      this.lastSentAt = Date.now();
+      this.sent.set(true);
+      return;
+    }
 
-    this.sent = true;
+    const now = Date.now();
+    if (now - this.lastSentAt < 15000) {
+      this.sendError.set('Please wait a few seconds before submitting another enquiry.');
+      return;
+    }
 
-    const anchor = document.createElement('a');
-    anchor.href = mailtoUrl;
-    anchor.style.display = 'none';
-    document.body.appendChild(anchor);
-    anchor.click();
-    document.body.removeChild(anchor);
+    const templateParams = {
+      name: this.model.name.trim(),
+      email: this.model.email.trim(),
+      phone: this.model.phone.trim(),
+      subject: this.model.topic,
+      message: this.model.message.trim()
+    };
+
+    this.sending.set(true);
+
+    try {
+      await emailjs.send(this.serviceId, this.adminTemplateId, templateParams, {
+        publicKey: this.publicKey
+      });
+
+      // Fire customer acknowledgement template without blocking admin notification success
+      emailjs
+        .send(this.serviceId, this.customerTemplateId, templateParams, {
+          publicKey: this.publicKey
+        })
+        .catch(() => null);
+
+      this.lastSentAt = Date.now();
+      this.sent.set(true);
+    } catch {
+      this.sendError.set(
+        'Could not send your enquiry right now. Please try again or copy your details to email stepzone.india@gmail.com.'
+      );
+    } finally {
+      this.sending.set(false);
+    }
   }
 
   copyDetails(): void {
@@ -100,8 +142,20 @@ export class ContactComponent implements OnInit {
       return;
     }
     navigator.clipboard.writeText(this.buildEnquiryText()).then(() => {
-      this.copied = true;
+      this.copied.set(true);
     });
+  }
+
+  openEmailFallback(): void {
+    const mailtoUrl = `mailto:stepzone.india@gmail.com?subject=${encodeURIComponent(
+      'StepZone enquiry – ' + this.model.topic
+    )}&body=${encodeURIComponent(this.buildEnquiryText())}`;
+    const anchor = document.createElement('a');
+    anchor.href = mailtoUrl;
+    anchor.style.display = 'none';
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
   }
 
   resetForm(form: NgForm): void {
@@ -118,8 +172,9 @@ export class ContactComponent implements OnInit {
     this.model.message = defaultMsg;
     this.messageEdited = false;
     this.submitted = false;
-    this.sent = false;
-    this.copied = false;
+    this.sent.set(false);
+    this.sendError.set('');
+    this.copied.set(false);
   }
 
   private getDefaultMessage(topic: string): string {
@@ -142,6 +197,6 @@ export class ContactComponent implements OnInit {
 
   private buildEnquiryText(): string {
     const m = this.model;
-    return `Name: ${m.name.trim()}\nPhone: ${m.phone.trim()}\nEmail: ${m.email.trim()}\nInterested in: ${m.topic}\n\n${m.message.trim()}`;
+    return `Name: ${m.name.trim()}\nPhone: ${m.phone.trim()}\nEmail: ${m.email.trim()}\nSubject: ${m.topic}\n\n${m.message.trim()}`;
   }
 }

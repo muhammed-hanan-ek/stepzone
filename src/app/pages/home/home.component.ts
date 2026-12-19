@@ -1,14 +1,17 @@
+import { isPlatformBrowser } from '@angular/common';
 import {
   AfterViewInit,
   Component,
   ElementRef,
   HostListener,
+  PLATFORM_ID,
   ViewChild,
   computed,
+  inject,
   signal
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { BRANDS, COLLECTIONS } from '../../data/catalog.data';
+import { BRANDS, COLLECTIONS, buildResponsiveSrcset } from '../../data/catalog.data';
 import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
 
 @Component({
@@ -18,9 +21,19 @@ import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive'
   templateUrl: './home.component.html'
 })
 export class HomeComponent implements AfterViewInit {
+  private platformId = inject(PLATFORM_ID);
   @ViewChild('brandsRunway') brandsRunway?: ElementRef<HTMLElement>;
 
-  tickerBrands = ['Skechers', 'Crocs', 'Lee Cooper', 'Red Tape', 'Abros', 'Buckaroo', 'Bata Bonkerz'];
+  tickerBrands = [
+    'Skechers',
+    'Crocs',
+    'Pierre Cardin',
+    'Lee Cooper',
+    'Red Tape',
+    'Abros',
+    'Buckaroo',
+    'Bata Bonkerz'
+  ];
   featuredBrands = BRANDS.slice(0, 6);
   collections = COLLECTIONS;
 
@@ -35,6 +48,8 @@ export class HomeComponent implements AfterViewInit {
     const shift = -this.brandTrackProgress() * maxSteps * stepPercent;
     return `translate3d(${shift}%, 0, 0)`;
   });
+
+  srcset = buildResponsiveSrcset;
 
   ngAfterViewInit(): void {
     this.slidesPerView.set(this.getSlidesPerView());
@@ -80,13 +95,16 @@ export class HomeComponent implements AfterViewInit {
   }
 
   private getSlidesPerView(): number {
-    if (typeof window === 'undefined') {
+    if (!isPlatformBrowser(this.platformId)) {
       return 2;
     }
     return window.innerWidth <= 980 ? 1 : 2;
   }
 
   private updateBrandsProgress(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
     const runway = this.brandsRunway?.nativeElement;
     if (!runway) {
       return;

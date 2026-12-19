@@ -5,7 +5,15 @@
   <div class="bar"></div>
   <p class="lead" style="color:#ddd">For trade enquiries and franchise partnerships.</p>
  </div>
- <div class="im" style="background-image:url(img/endhero.jpg)"></div>
+ <img
+  src="img/endhero.jpg"
+  srcset="img/sm/endhero.jpg 640w, img/endhero.jpg 1000w"
+  sizes="48vw"
+  width="1000"
+  height="1499"
+  alt="Contact StepZone Enterprises India Pvt Ltd"
+  class="im img-cover"
+  decoding="async">
 </section>
 
 <section class="sec" style="display:grid;grid-template-columns:1fr 1.1fr;gap:70px">
@@ -17,20 +25,33 @@
    <div style="display:flex;gap:18px"><b class="red disp" style="width:90px;font-size:13px;letter-spacing:.12em;padding-top:4px">Address</b><span>316/1a1 Kappan (H), Padapparambu,<br>Kannamangalam, Malappuram,<br>Tirurangadi, Kerala, India – 676304</span></div>
    <div style="display:flex;gap:18px"><b class="red disp" style="width:90px;font-size:13px;letter-spacing:.12em;padding-top:4px">Trade</b><a href="tel:+919935400404" style="font-weight:700;font-size:22px;color:var(--ink);text-decoration:none">+91 99354 00404</a></div>
    <div style="display:flex;gap:18px"><b class="red disp" style="width:90px;font-size:13px;letter-spacing:.12em;padding-top:4px">Email</b><a href="mailto:stepzone.india@gmail.com" style="color:var(--ink);text-decoration:underline">stepzone.india&#64;gmail.com</a></div>
-   <div style="display:flex;gap:18px"><b class="red disp" style="width:90px;font-size:13px;letter-spacing:.12em;padding-top:4px">Web</b><a href="https://www.stepzone.in" target="_blank" rel="noopener noreferrer" style="color:var(--ink);text-decoration:underline">www.stepzone.in</a></div>
-   <div style="display:flex;gap:18px"><b class="red disp" style="width:90px;font-size:13px;letter-spacing:.12em;padding-top:4px">Social</b><span>Facebook · Instagram · X &nbsp;—&nbsp; <b>&#64;Stepzone</b></span></div>
+   <div style="display:flex;gap:18px"><b class="red disp" style="width:90px;font-size:13px;letter-spacing:.12em;padding-top:4px">Web</b><a href="https://www.stepzonein.com" target="_blank" rel="noopener noreferrer" style="color:var(--ink);text-decoration:underline">www.stepzonein.com</a></div>
+   <!-- <div style="display:flex;gap:18px"><b class="red disp" style="width:90px;font-size:13px;letter-spacing:.12em;padding-top:4px">Social</b><span>Facebook · Instagram · X &nbsp;—&nbsp; <b>&#64;Stepzone</b></span></div> -->
   </div>
-  <a
-   href="https://maps.google.com/?q=Tirurangadi,Malappuram,Kerala+676304"
-   target="_blank"
-   rel="noopener noreferrer"
-   style="margin-top:40px;height:210px;background:repeating-linear-gradient(45deg,#efeeec,#efeeec 14px,#e8e6e2 14px,#e8e6e2 28px);display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;color:var(--ink);font-weight:700;letter-spacing:.1em;border:1px solid var(--line);text-decoration:none">
-   <span>MAP · TIRURANGADI, KERALA</span>
-   <span class="red" style="font-size:12px;letter-spacing:.14em">OPEN IN GOOGLE MAPS ↗</span>
-  </a>
+  <div style="position:relative;margin-top:40px;height:240px;overflow:hidden;border:1px solid var(--line)">
+   <iframe
+    title="StepZone Head Office Map - Tirurangadi, Kerala"
+    src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3915.497103800081!2d75.96799847504607!3d11.076280589091207!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTHCsDA0JzM0LjYiTiA3NcKwNTgnMTQuMSJF!5e0!3m2!1sen!2sin!4v1797697130226!5m2!1sen!2sin"
+    style="position:absolute;inset:0;width:100%;height:100%;border:0"
+    allowfullscreen=""
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+   <a
+    href="https://maps.google.com/?q=11.076280589091207,75.96799847504607"
+    target="_blank"
+    rel="noopener noreferrer"
+    style="position:relative;z-index:2;height:100%;width:100%;background:rgba(255,255,255,.55);display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;color:var(--ink);font-weight:700;letter-spacing:.1em;text-decoration:none;transition:background .2s ease">
+    <span>MAP · TIRURANGADI, KERALA</span>
+    <span class="red" style="font-size:12px;letter-spacing:.14em">OPEN IN GOOGLE MAPS ↗</span>
+   </a>
+  </div>
  </div>
 
  <form class="card" style="padding:44px;border-top:6px solid var(--red)" appScrollReveal="right" (ngSubmit)="submit(f)" #f="ngForm" novalidate>
+  <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+   <label for="contact-website">Website</label>
+   <input id="contact-website" name="website" [(ngModel)]="model.website" tabindex="-1" autocomplete="off">
+  </div>
   <h3 style="font-size:26px">Send an enquiry</h3>
   <p style="font-size:14px;color:var(--mute);margin:8px 0 26px">Tell us about your store or partnership plans.</p>
 
@@ -102,19 +123,39 @@
    [(ngModel)]="model.message"
    (ngModelChange)="onMessageInput($event)"></textarea>
 
-  <button class="btn" style="width:100%;text-align:center" type="submit">Submit enquiry</button>
+  <button
+   class="btn"
+   style="width:100%;text-align:center"
+   type="submit"
+   [disabled]="sending()">
+   {{ sending() ? 'Sending enquiry...' : 'Submit enquiry' }}
+  </button>
 
-  @if (sent) {
+  @if (sendError()) {
+   <div style="margin-top:20px;padding:18px;background:#fff8f8;border-left:4px solid var(--red)">
+    <p style="color:var(--red);font-weight:700;font-size:14px">{{ sendError() }}</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+     <button type="button" class="btn" style="padding:10px 16px;font-size:11px" (click)="openEmailFallback()">
+      Open Email App
+     </button>
+     <button type="button" class="btn o" style="padding:8px 14px;font-size:11px" (click)="copyDetails()">
+      {{ copied() ? 'Copied!' : 'Copy enquiry details' }}
+     </button>
+    </div>
+   </div>
+  }
+
+  @if (sent()) {
    <div style="margin-top:20px;padding:18px;background:var(--paper);border-left:4px solid var(--red)">
     <p style="color:var(--ink);font-weight:700;font-size:14px">
-     Thank you! Your {{ model.topic }} enquiry is ready in your email app.
+     Thank you! Your {{ model.topic }} enquiry has been sent to StepZone.
     </p>
     <p style="color:var(--mute);font-size:13px;margin-top:6px">
-     If your email app didn’t open automatically, you can copy the details below and email stepzone.india&#64;gmail.com.
+     We have sent a confirmation to {{ model.email }} and our team will contact you shortly.
     </p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
      <button type="button" class="btn" style="padding:10px 16px;font-size:11px" (click)="copyDetails()">
-      {{ copied ? 'Copied!' : 'Copy enquiry details' }}
+      {{ copied() ? 'Copied!' : 'Copy enquiry details' }}
      </button>
      <button type="button" class="btn o" style="padding:8px 14px;font-size:11px" (click)="resetForm(f)">
       New enquiry

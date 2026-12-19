@@ -5,20 +5,36 @@
   <div class="bar"></div>
   <p class="lead" style="color:#ddd">Footwear, bags, travel and accessories for every step.</p>
  </div>
- <div class="im" style="background-image:url(img/bags.jpg)"></div>
+ <img
+  src="img/bags.jpg"
+  srcset="img/sm/bags.jpg 640w, img/bags.jpg 900w"
+  sizes="48vw"
+  width="900"
+  height="675"
+  alt="StepZone women handbags and footwear collection"
+  class="im img-cover"
+  decoding="async">
 </section>
 
 <section class="sec">
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px">
   @for (col of collections; track col.id; let i = $index) {
    <div
-    class="ph card-link"
-    [style.height.px]="col.tall ? 560 : 460"
-    style="position:relative;overflow:hidden"
+    class="card-link collection-card"
+    [class.collection-card-tall]="col.tall"
     appScrollReveal="up"
     [revealDelay]="(i % 2) * 100"
     (click)="openCollection(col)">
-    <div class="ph" style="position:absolute;inset:0;background-position:center" [style.background-image]="'url(' + col.image + ')'"></div>
+    <img
+     [src]="col.image"
+     [srcset]="srcset(col.image, col.width)"
+     sizes="(max-width: 980px) 100vw, 46vw"
+     [width]="col.width"
+     [height]="col.height"
+     [alt]="col.alt"
+     class="img-cover collection-card-img"
+     loading="lazy"
+     decoding="async">
     <div style="position:absolute;left:0;right:0;bottom:0;padding:70px 32px 28px;background:linear-gradient(0deg,rgba(0,0,0,.88),transparent);color:#fff">
      <b class="disp" style="font-size:28px">{{ col.title }}</b>
      <div style="font-size:14px;color:#ddd;margin-top:6px">{{ col.subtitle }}</div>
@@ -44,12 +60,23 @@
   @for (card of featuredCards; track card.title; let i = $index) {
    <a
     class="card-link"
-    style="background:#161616;border:1px solid #262626"
+    style="background:#161616;border:1px solid #262626;overflow:hidden"
     routerLink="/brands"
     [queryParams]="{ brand: card.brand }"
     appScrollReveal="up"
     [revealDelay]="i * 90">
-    <div class="ph" style="height:300px" [style.background-image]="'url(' + card.image + ')'"></div>
+    <div class="media-box-43">
+     <img
+      [src]="card.image"
+      [srcset]="srcset(card.image, card.width)"
+      sizes="(max-width: 980px) 100vw, 31vw"
+      [width]="card.width"
+      [height]="card.height"
+      [alt]="card.alt"
+      class="img-cover"
+      loading="lazy"
+      decoding="async">
+    </div>
     <div style="padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px">
      <div>
       <b class="disp" style="font-size:18px;color:#fff">{{ card.title }}</b>
@@ -67,7 +94,17 @@
   <div class="modal-card" (click)="$event.stopPropagation()">
    <button type="button" class="modal-close" (click)="closeCollection()" aria-label="Close modal">×</button>
    <div style="display:grid;grid-template-columns:1fr 1.15fr">
-    <div class="ph" style="min-height:360px" [style.background-image]="'url(' + col.image + ')'"></div>
+    <div class="media-box-43" style="height:100%">
+     <img
+      [src]="col.image"
+      [srcset]="srcset(col.image, col.width)"
+      sizes="(max-width: 980px) 100vw, 420px"
+      [width]="col.width"
+      [height]="col.height"
+      [alt]="col.alt"
+      class="img-cover"
+      decoding="async">
+    </div>
     <div style="padding:36px 34px">
      <div class="eyebrow">StepZone Collection</div>
      <h2 style="font-size:32px;margin-top:10px">{{ col.title }}</h2>

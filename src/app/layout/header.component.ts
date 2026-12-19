@@ -9,7 +9,7 @@ import { Subscription, filter } from 'rxjs';
   template: `
     <header class="top">
       <a routerLink="/" aria-label="StepZone Home" (click)="closeMenu()">
-        <img class="lg" src="img/logo_light.png" alt="StepZone">
+        <img class="lg" src="img/logo_light.png" alt="StepZone" width="600" height="365">
       </a>
 
       <button

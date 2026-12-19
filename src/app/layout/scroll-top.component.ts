@@ -1,4 +1,5 @@
-import { Component, HostListener, OnInit, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, HostListener, OnInit, PLATFORM_ID, inject, signal } from '@angular/core';
 
 @Component({
   selector: 'app-scroll-top',
@@ -28,6 +29,7 @@ import { Component, HostListener, OnInit, signal } from '@angular/core';
   `
 })
 export class ScrollTopComponent implements OnInit {
+  private platformId = inject(PLATFORM_ID);
   visible = signal(false);
 
   ngOnInit(): void {
@@ -40,10 +42,16 @@ export class ScrollTopComponent implements OnInit {
   }
 
   scrollToTop(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   private updateVisibility(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
     this.visible.set((window.scrollY || document.documentElement.scrollTop || 0) > 260);
   }
 }

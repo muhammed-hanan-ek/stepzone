@@ -1,6 +1,11 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { BRANDS, BRAND_CATEGORIES, BrandCategory } from '../../data/catalog.data';
+import {
+  BRANDS,
+  BRAND_CATEGORIES,
+  BrandCategory,
+  buildResponsiveSrcset
+} from '../../data/catalog.data';
 import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
 
 @Component({
@@ -15,6 +20,7 @@ export class BrandsComponent implements OnInit {
 
   categories = BRAND_CATEGORIES;
   brands = BRANDS;
+  srcset = buildResponsiveSrcset;
 
   selectedCategory = signal<BrandCategory>('All');
   activeOverlayBrand = signal<string | null>(null);

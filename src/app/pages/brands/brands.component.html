@@ -5,7 +5,15 @@
   <div class="bar"></div>
   <p class="lead" style="color:#ddd">Authentic, trusted footwear and lifestyle brands.</p>
  </div>
- <div class="im" style="background-image:url(img/multi.jpg)"></div>
+ <img
+  src="img/multi.jpg"
+  srcset="img/sm/multi.jpg 640w, img/multi.jpg 900w"
+  sizes="48vw"
+  width="900"
+  height="675"
+  alt="Multi-brand footwear collection at StepZone"
+  class="im img-cover"
+  decoding="async">
 </section>
 
 <section appScrollReveal="fade" style="background:#fff;padding:24px 64px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
@@ -51,7 +59,18 @@
      appScrollReveal="up"
      [revealDelay]="(i % 2) * 90"
      (click)="toggleOverlay(brand.name)">
-     <div class="ph brand-page-card-img" [style.background-image]="'url(' + brand.image + ')'"></div>
+     <div class="brand-page-card-img">
+      <img
+       [src]="brand.image"
+       [srcset]="srcset(brand.image, brand.width)"
+       sizes="(max-width: 980px) 100vw, 45vw"
+       [width]="brand.width"
+       [height]="brand.height"
+       [alt]="brand.alt"
+       class="img-cover"
+       loading="lazy"
+       decoding="async">
+     </div>
      <div style="padding:22px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px">
       <div>
        <b class="disp" style="font-size:20px">{{ brand.name }}</b>
@@ -107,7 +126,18 @@
 </section>
 
 <section class="sec" style="display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center">
- <div class="ph" style="height:440px;background-image:url(img/multi.jpg)" appScrollReveal="left"></div>
+ <div class="media-box-43" appScrollReveal="left">
+  <img
+   src="img/multi.jpg"
+   srcset="img/sm/multi.jpg 640w, img/multi.jpg 900w"
+   sizes="(max-width: 980px) 100vw, 48vw"
+   width="900"
+   height="675"
+   alt="StepZone multi-brand footwear partner display"
+   class="img-cover"
+   loading="lazy"
+   decoding="async">
+ </div>
  <div appScrollReveal="right">
   <div class="eyebrow">And more</div>
   <h2 style="font-size:44px;margin-top:14px">Good shoes take you good places.</h2>

@@ -10,7 +10,7 @@ import { RouterLink } from '@angular/router';
       <div class="cols">
         <div>
           <a routerLink="/" aria-label="StepZone Home">
-            <img src="img/logo_dark.png" alt="StepZone" style="height:96px;margin-left:-6px">
+            <img src="img/logo_dark.png" alt="StepZone Multi-Brand Footwear Logo" width="600" height="365" style="height:96px;width:auto;margin-left:-6px">
           </a>
           <p style="margin-top:18px;max-width:300px">
             Premium multi-brand footwear retail chain. Authentic brands, comfort and style under one roof.
@@ -27,8 +27,9 @@ import { RouterLink } from '@angular/router';
         </div>
         <div>
           <h4>Brands</h4>
-          <a routerLink="/brands" [queryParams]="{ brand: 'Skechers' }">Skechers</a><br>
+          <a routerLink="/brands" [queryParams]="{ brand: 'Skechers' }">Skechers</a> &nbsp;·&nbsp;
           <a routerLink="/brands" [queryParams]="{ brand: 'Crocs' }">Crocs</a><br>
+          <a routerLink="/brands" [queryParams]="{ brand: 'Pierre Cardin' }">Pierre Cardin</a><br>
           <a routerLink="/brands" [queryParams]="{ brand: 'Lee Cooper' }">Lee Cooper</a><br>
           <a routerLink="/brands" [queryParams]="{ brand: 'Red Tape' }">Red Tape</a><br>
           <a routerLink="/brands" [queryParams]="{ brand: 'Abros' }">Abros</a> &nbsp;·&nbsp;
