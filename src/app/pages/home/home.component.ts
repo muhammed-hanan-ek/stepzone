@@ -11,7 +11,7 @@ import {
   signal
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { BRANDS, COLLECTIONS, buildResponsiveSrcset } from '../../data/catalog.data';
+import { BRANDS, BRAND_MARQUEE_LIST, COLLECTIONS, buildResponsiveSrcset } from '../../data/catalog.data';
 import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
 
 @Component({
@@ -24,23 +24,7 @@ export class HomeComponent implements AfterViewInit {
   private platformId = inject(PLATFORM_ID);
   @ViewChild('brandsRunway') brandsRunway?: ElementRef<HTMLElement>;
 
-  tickerBrands: { label: string; queryBrand?: string }[] = [
-    { label: 'Skechers', queryBrand: 'Skechers' },
-    { label: 'Crocs', queryBrand: 'Crocs' },
-    { label: 'Pierre Cardin', queryBrand: 'Pierre Cardin' },
-    { label: 'Lee Cooper', queryBrand: 'Lee Cooper' },
-    { label: 'Red Tape', queryBrand: 'Red Tape' },
-    { label: 'Abros', queryBrand: 'Abros' },
-    { label: 'Buckaroo', queryBrand: 'Buckaroo' },
-    { label: 'Bata Bonkerz', queryBrand: 'Bata Bonkerz' },
-    { label: 'Nike' },
-    { label: 'Adidas' },
-    { label: 'ID', queryBrand: 'ID' },
-    { label: 'ASICS' },
-    { label: 'Birkenstock' },
-    { label: 'Woodland' },
-    { label: 'Happenstance', queryBrand: 'Perfect by Happenstance' }
-  ];
+  tickerBrands = BRAND_MARQUEE_LIST;
   featuredBrands = BRANDS.slice(0, 6);
   collections = COLLECTIONS;
 

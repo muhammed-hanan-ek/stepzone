@@ -37,7 +37,9 @@ section{position:relative}
 p.lead{font-size:17px;line-height:1.75;color:#444;max-width:560px}
 .dark p.lead{color:#cfcfcf}
 .ft{background:#000;color:#bdbdbd;padding:72px 64px 28px;font-size:14px;line-height:1.9}
-.ft .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:48px}
+.ft .cols{display:grid;grid-template-columns:1.3fr .85fr 1.35fr 1.25fr;gap:48px}
+.ft-brands-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;row-gap:2px}
+.ft-brands-grid a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ft h4{font-family:Montserrat;font-weight:800;color:#fff;letter-spacing:.16em;text-transform:uppercase;font-size:13px;margin-bottom:16px}
 .ft .cp{border-top:1px solid #2a2a2a;margin-top:48px;padding-top:22px;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.06em;color:#777}
 .ph{background-size:cover;background-position:center}

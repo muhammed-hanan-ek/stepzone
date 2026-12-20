@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { BRAND_MARQUEE_LIST } from '../data/catalog.data';
 
 @Component({
   selector: 'app-footer',
@@ -27,14 +28,11 @@ import { RouterLink } from '@angular/router';
         </div>
         <div>
           <h4>Brands</h4>
-          <a routerLink="/brands" [queryParams]="{ brand: 'Skechers' }">Skechers</a> &nbsp;·&nbsp;
-          <a routerLink="/brands" [queryParams]="{ brand: 'Crocs' }">Crocs</a><br>
-          <a routerLink="/brands" [queryParams]="{ brand: 'Pierre Cardin' }">Pierre Cardin</a><br>
-          <a routerLink="/brands" [queryParams]="{ brand: 'Lee Cooper' }">Lee Cooper</a><br>
-          <a routerLink="/brands" [queryParams]="{ brand: 'Red Tape' }">Red Tape</a><br>
-          <a routerLink="/brands" [queryParams]="{ brand: 'Abros' }">Abros</a> &nbsp;·&nbsp;
-          <a routerLink="/brands" [queryParams]="{ brand: 'Buckaroo' }">Buckaroo</a><br>
-          <a routerLink="/brands" [queryParams]="{ brand: 'Bata Bonkerz' }">Bata Bonkerz</a>
+          <div class="ft-brands-grid">
+            @for (brand of brandLinks; track brand.label) {
+              <a routerLink="/brands" [queryParams]="brand.queryBrand ? { brand: brand.queryBrand } : null">{{ brand.label }}</a>
+            }
+          </div>
         </div>
         <div>
           <h4>Head Office</h4>
@@ -55,4 +53,6 @@ import { RouterLink } from '@angular/router';
     </footer>
   `
 })
-export class FooterComponent {}
+export class FooterComponent {
+  brandLinks = BRAND_MARQUEE_LIST;
+}

@@ -36,6 +36,31 @@ export function buildResponsiveSrcset(imagePath: string, fullWidth = 900): strin
   return `img/sm/${filename} 640w, ${imagePath} ${fullWidth}w`;
 }
 
+export interface BrandMarqueeItem {
+  label: string;
+  queryBrand?: string;
+}
+
+export const BRAND_MARQUEE_LIST: BrandMarqueeItem[] = [
+  { label: 'Skechers', queryBrand: 'Skechers' },
+  { label: 'Crocs', queryBrand: 'Crocs' },
+  { label: 'Pierre Cardin', queryBrand: 'Pierre Cardin' },
+  { label: 'Lee Cooper', queryBrand: 'Lee Cooper' },
+  { label: 'Red Tape', queryBrand: 'Red Tape' },
+  { label: 'Abros', queryBrand: 'Abros' },
+  { label: 'Buckaroo', queryBrand: 'Buckaroo' },
+  { label: 'Bata Bonkerz', queryBrand: 'Bata Bonkerz' },
+  { label: 'Nike' },
+  { label: 'Adidas' },
+  { label: 'ID', queryBrand: 'ID' },
+  { label: 'ASICS' },
+  { label: 'Birkenstock' },
+  { label: 'Woodland' },
+  { label: 'Happenstance', queryBrand: 'Perfect by Happenstance' },
+  { label: 'Chupps', queryBrand: 'Chupps' },
+  { label: 'NEOZ' }
+];
+
 export const BRANDS: BrandItem[] = [
   {
     name: 'Skechers',
