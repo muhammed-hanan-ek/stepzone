@@ -49,7 +49,8 @@ export const BRAND_MARQUEE_LIST: BrandMarqueeItem[] = [
   { label: 'Red Tape', queryBrand: 'Red Tape' },
   { label: 'Abros', queryBrand: 'Abros' },
   { label: 'Buckaroo', queryBrand: 'Buckaroo' },
-  { label: 'Bata Bonkerz', queryBrand: 'Bata Bonkerz' },
+  { label: 'Bata', queryBrand: 'Bata' },
+  { label: 'Bonkerz', queryBrand: 'Bonkerz' },
   { label: 'Nike' },
   { label: 'Adidas' },
   { label: 'ID', queryBrand: 'ID' },
@@ -181,17 +182,30 @@ export const BRANDS: BrandItem[] = [
     highlights: ['Classic Formalwear', 'Supple Leather Finishes', 'All-Day Wearability']
   },
   {
-    name: 'Bata Bonkerz',
-    tagline: 'Comfort that moves you',
+    name: 'Bata',
+    tagline: 'Trusted comfort for every step',
     image: 'img/bata.jpg',
     smImage: 'img/sm/bata.jpg',
     width: 900,
     height: 675,
-    alt: 'Bata Bonkerz lightweight clogs, slides, and women heels at StepZone',
+    alt: 'Bata women heels, sandals, and everyday footwear at StepZone',
+    categories: ['Casual', 'Formal', 'Women'],
+    description:
+      'Timeless everyday footwear combining classic women’s heels, comfortable sandals, and reliable styles crafted for daily wear and special occasions.',
+    highlights: ['Everyday Comfort', 'Women’s Heels & Sandals', 'Trusted Heritage Brand']
+  },
+  {
+    name: 'Bonkerz',
+    tagline: 'Ultra-lightweight fun & comfort',
+    image: 'img/bata.jpg',
+    smImage: 'img/sm/bata.jpg',
+    width: 900,
+    height: 675,
+    alt: 'Bonkerz lightweight clogs and casual slides at StepZone',
     categories: ['Casual', 'Sandals & Slides', 'Women'],
     description:
-      'Playful, ultra-lightweight sliders, clogs, and casual slip-ons engineered with soft EVA cushioning for effortless everyday comfort indoors and out.',
-    highlights: ['Ultra-Lightweight EVA', 'Everyday Sliders & Clogs', 'All-Day Cushioning']
+      'Playful, ultra-lightweight clogs, sliders, and casual slip-ons engineered with soft EVA cushioning for effortless everyday comfort indoors and out.',
+    highlights: ['Ultra-Lightweight EVA', 'Everyday Clogs & Slides', 'All-Day Cushioning']
   },
   {
     name: 'Perfect by Happenstance',
@@ -277,7 +291,7 @@ export const COLLECTIONS: CollectionItem[] = [
       'Crossbody & Evening Clutches'
     ],
     brandCategory: 'Women',
-    featuredBrands: ['Skechers', 'Crocs', 'Perfect by Happenstance', 'Bata Bonkerz', 'Chupps']
+    featuredBrands: ['Skechers', 'Crocs', 'Perfect by Happenstance', 'Bata', 'Bonkerz', 'Chupps']
   },
   {
     id: 'travel',
@@ -343,14 +357,14 @@ export const FEATURED_COLLECTION_CARDS: FeaturedCollectionCard[] = [
     brand: 'Chupps'
   },
   {
-    title: 'Bata Bonkerz',
-    subtitle: 'Ultra lightweight · All-day comfort',
+    title: 'Bata',
+    subtitle: 'Trusted comfort · All-day style',
     image: 'img/bata.jpg',
     smImage: 'img/sm/bata.jpg',
     width: 900,
     height: 675,
-    alt: 'Bata Bonkerz ultra-lightweight clogs and heels at StepZone',
-    brand: 'Bata Bonkerz'
+    alt: 'Bata women heels and comfort footwear at StepZone',
+    brand: 'Bata'
   },
   {
     title: 'Pierre Cardin Paris',

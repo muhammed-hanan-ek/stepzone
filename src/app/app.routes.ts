@@ -16,7 +16,7 @@ export const routes: Routes = [
       seo: {
         title: 'StepZone – Multi-Brand Footwear Store & Franchise in India',
         description:
-          'StepZone is a premium multi-brand footwear retail chain in India offering authentic Skechers, Crocs, Pierre Cardin, Lee Cooper, Red Tape, Abros, Buckaroo, ID, Bata Bonkerz, handbags, and travel luggage.',
+          'StepZone is a premium multi-brand footwear retail chain in India offering authentic Skechers, Crocs, Pierre Cardin, Lee Cooper, Red Tape, Abros, Buckaroo, ID, Bata, Bonkerz, handbags, and travel luggage.',
         keywords:
           'StepZone, StepZone footwear, multi-brand shoe store India, footwear showroom Kerala, Skechers, Crocs, Pierre Cardin shoes, Lee Cooper, Red Tape, Abros, Buckaroo, footwear franchise India',
         path: '/',
@@ -48,9 +48,9 @@ export const routes: Routes = [
       seo: {
         title: 'Our Brands – Skechers, Crocs, Pierre Cardin & More | StepZone',
         description:
-          'Explore authentic sports, casual, formal, sandals, and women’s footwear brands at StepZone: Skechers, Crocs, Pierre Cardin, Lee Cooper, Red Tape, Abros, Buckaroo, ID, Bata Bonkerz, Happenstance, and Chupps.',
+          'Explore authentic sports, casual, formal, sandals, and women’s footwear brands at StepZone: Skechers, Crocs, Pierre Cardin, Lee Cooper, Red Tape, Abros, Buckaroo, ID, Bata, Bonkerz, Happenstance, and Chupps.',
         keywords:
-          'StepZone brands, Skechers India, Crocs clogs, Pierre Cardin Paris shoes, Lee Cooper footwear, Red Tape sneakers, Abros running shoes, Buckaroo leather shoes, ID boots, Bata Bonkerz, Chupps slides',
+          'StepZone brands, Skechers India, Crocs clogs, Pierre Cardin Paris shoes, Lee Cooper footwear, Red Tape sneakers, Abros running shoes, Buckaroo leather shoes, ID boots, Bata, Bonkerz, Chupps slides',
         path: '/brands',
         image: 'img/multi.jpg'
       } satisfies SeoConfig

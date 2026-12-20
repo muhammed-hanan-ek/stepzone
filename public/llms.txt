@@ -27,6 +27,7 @@
 - **Abros**: Sports running and training shoes (Sports, Casual).
 - **Buckaroo**: Genuine-leather formal shoes and loafers (Formal, Casual).
 - **ID**: Classic leather oxfords, boots, and everyday casuals (Formal, Casual).
-- **Bata Bonkerz**: Ultra-lightweight sliders, clogs, and everyday footwear (Casual, Sandals & Slides, Women).
+- **Bata**: Classic women's heels, sandals, and everyday footwear (Casual, Formal, Women).
+- **Bonkerz**: Ultra-lightweight sliders, clogs, and everyday footwear (Casual, Sandals & Slides, Women).
 - **Perfect by Happenstance**: Contoured women's comfort sandals and everyday silhouettes (Women, Sandals & Slides, Casual).
 - **Chupps**: Lightweight, anti-slip, water-resistant slides and flip-flops (Sandals & Slides, Casual, Women).
