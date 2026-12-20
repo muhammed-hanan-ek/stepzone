@@ -1,17 +1,17 @@
 <section class="hero" style="background:#fff;display:flex;min-height:720px;overflow:hidden">
- <div style="width:52%;padding:100px 0 80px 64px;position:relative;z-index:2" appScrollReveal="up">
+ <div class="hero-content" style="width:52%;padding:100px 0 80px 64px;position:relative;z-index:2" appScrollReveal="up">
   <div class="eyebrow">Premium Multi-Brand Footwear Retail</div>
   <h1 style="font-size:84px;margin-top:26px;white-space:nowrap">Every step<br><span class="red">defines you.</span></h1>
   <div class="bar"></div>
   <p class="lead">Step into a world of premium footwear and lifestyle brands curated for comfort, style, and everyday confidence.</p>
-  <div style="margin-top:38px;display:flex;gap:16px">
+  <div class="hero-actions">
    <a routerLink="/brands" class="btn">Explore Brands</a>
    <a routerLink="/showroom" class="btn o">Open a Store</a>
   </div>
-  <div style="display:flex;gap:44px;margin-top:70px">
-   <div appScrollReveal="up" [revealDelay]="80"><b class="disp" style="font-size:20px">Progress</b><div style="font-size:13px;color:var(--mute);margin-top:6px;width:150px">Move forward in comfort and style.</div></div>
-   <div appScrollReveal="up" [revealDelay]="160"><b class="disp" style="font-size:20px">Elevate</b><div style="font-size:13px;color:var(--mute);margin-top:6px;width:150px">Elevate your everyday lifestyle.</div></div>
-   <div appScrollReveal="up" [revealDelay]="240"><b class="disp" style="font-size:20px">Succeed</b><div style="font-size:13px;color:var(--mute);margin-top:6px;width:150px">Walk with confidence every day.</div></div>
+  <div class="hero-pillars">
+   <div class="hero-pillar" appScrollReveal="up" [revealDelay]="80"><b class="disp" style="font-size:20px">Progress</b><div class="hero-pillar-desc">Move forward in comfort and style.</div></div>
+   <div class="hero-pillar" appScrollReveal="up" [revealDelay]="160"><b class="disp" style="font-size:20px">Elevate</b><div class="hero-pillar-desc">Elevate your everyday lifestyle.</div></div>
+   <div class="hero-pillar" appScrollReveal="up" [revealDelay]="240"><b class="disp" style="font-size:20px">Succeed</b><div class="hero-pillar-desc">Walk with confidence every day.</div></div>
   </div>
  </div>
  <div class="hero-media" appScrollReveal="fade">
@@ -202,9 +202,9 @@
  </div>
 </section>
 
-<section appScrollReveal="up" style="background:var(--red);color:#fff;padding:70px 64px;display:flex;justify-content:space-between;align-items:center">
+<section appScrollReveal="up" class="home-cta-banner">
  <div><h2 style="font-size:46px">Step in. Stand out.<br>Grow with StepZone.</h2></div>
- <div style="display:flex;gap:16px">
+ <div class="home-cta-actions">
   <a routerLink="/showroom" class="btn w">Open a StepZone Store</a>
   <a href="tel:+919935400404" class="btn" style="background:var(--ink);border-color:var(--ink)">Call +91 99354 00404</a>
  </div>

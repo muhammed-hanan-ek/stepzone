@@ -45,6 +45,13 @@ p.lead{font-size:17px;line-height:1.75;color:#444;max-width:560px}
 .ph{background-size:cover;background-position:center}
 .img-cover{width:100%;height:100%;object-fit:cover;display:block}
 .hero-media{position:absolute;right:0;top:0;width:56%;height:720px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.hero-content{box-sizing:border-box}
+.hero-actions{margin-top:38px;display:flex;flex-wrap:wrap;gap:16px}
+.hero-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:70px;max-width:540px}
+.hero-pillar{min-width:0}
+.hero-pillar-desc{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.5}
+.home-cta-banner{background:var(--red);color:#fff;padding:70px 64px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px}
+.home-cta-actions{display:flex;flex-wrap:wrap;gap:16px}
 .media-box{position:relative;width:100%;overflow:hidden}
 .media-box-tall{height:540px}
 .media-box-store{min-height:520px;height:100%}
@@ -228,7 +235,12 @@ textarea.inp{padding:12px 14px;resize:vertical}
   h1{font-size:40px!important;white-space:normal!important}
   h2{font-size:30px!important}
   .hero{flex-direction:column;min-height:0!important}
-  .hero>div{width:100%!important;padding:36px 20px!important}
+  .hero>div,.hero-content{width:100%!important;padding:36px 20px!important}
+  .hero-actions{margin-top:28px;gap:12px}
+  .hero-pillars{margin-top:36px;gap:20px;max-width:none;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero-pillar .disp{font-size:17px!important}
+  .home-cta-banner{padding:48px 20px!important;flex-direction:column;align-items:flex-start;gap:24px}
+  .home-cta-actions{width:100%;gap:12px}
   .hero>div [style*="margin-top:70px"]{margin-top:36px!important;flex-wrap:wrap;gap:22px!important}
   .hero>div [style*="margin-top:38px"]{flex-wrap:wrap;gap:12px!important}
   .hero-media{position:relative!important;width:100%!important;height:auto!important;aspect-ratio:4 / 5;-webkit-mask-image:none;mask-image:none}
@@ -249,4 +261,14 @@ textarea.inp{padding:12px 14px;resize:vertical}
   img{max-width:100%}
   .scroll-top-btn{right:14px;bottom:72px;width:44px;height:44px}
   .whatsapp-btn{right:14px;bottom:14px;width:46px;height:46px}
+}
+@media (max-width:1200px) and (min-width:981px){
+  .hero-content{padding:80px 0 64px 40px!important}
+  .hero-content h1{font-size:66px!important}
+  .hero-pillars{gap:20px;margin-top:48px}
+  .home-cta-banner{padding:60px 40px}
+}
+@media (max-width:560px){
+  .hero-pillars{grid-template-columns:1fr;gap:16px}
+  .hero-actions .btn,.home-cta-actions .btn{width:100%;text-align:center}
 }
