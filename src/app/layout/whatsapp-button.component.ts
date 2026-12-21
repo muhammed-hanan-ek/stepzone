@@ -28,7 +28,7 @@ export class WhatsappButtonComponent implements OnInit, OnDestroy {
   private router = inject(Router);
   private sub?: Subscription;
 
-  private readonly phoneNumber = '919935400404';
+  private readonly phoneNumber = '9539400404';
   private currentPath = signal<string>('/');
 
   whatsappUrl = computed(() => {
