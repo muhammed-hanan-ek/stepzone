@@ -96,9 +96,9 @@ export const routes: Routes = [
       seo: {
         title: 'Contact & Trade Enquiry | StepZone Enterprises India Pvt Ltd',
         description:
-          'Contact StepZone Enterprises India Pvt Ltd in Tirurangadi, Malappuram, Kerala for footwear franchise enquiries, brand partnerships, and trade support (+91 99354 00404).',
+          'Contact StepZone Enterprises India Pvt Ltd in Tirurangadi, Malappuram, Kerala for footwear franchise enquiries, brand partnerships, and trade support (+91 95394 00404).',
         keywords:
-          'Contact StepZone, StepZone head office Kerala, StepZone trade enquiry, +91 99354 00404, stepzone.india@gmail.com, footwear franchise contact',
+          'Contact StepZone, StepZone head office Kerala, StepZone trade enquiry, +91 95394 00404, stepzone.india@gmail.com, footwear franchise contact',
         path: '/contact',
         image: 'img/endhero.jpg'
       } satisfies SeoConfig

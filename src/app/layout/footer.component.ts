@@ -40,7 +40,7 @@ import { BRAND_MARQUEE_LIST } from '../data/catalog.data';
           316/1a1 Kappan (H), Padapparambu,<br>
           Kannamangalam, Malappuram,<br>
           Tirurangadi, Kerala, India – 676304<br>
-          <a href="tel:+919539400404" style="color:#fff;font-weight:600">+91 99354 00404</a><br>
+          <a href="tel:+919539400404" style="color:#fff;font-weight:600">+91 95394 00404</a><br>
           <a href="tel:+918606400404" style="color:#fff;font-weight:600">+91 86064 00404</a><br>
           <a href="mailto:stepzone.india@gmail.com">stepzone.india&#64;gmail.com</a><br>
           <a href="https://www.instagram.com/stepzone944?utm_source=qr&amp;knvt=MWwzd3kxNGp6dGJ1OQ==" target="_blank" rel="noopener noreferrer">Instagram: &#64;stepzone944</a>
